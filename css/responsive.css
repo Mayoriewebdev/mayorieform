@@ -1,0 +1,81 @@
+/* Responsive Design Adaptations */
+
+@media (max-width: 640px) {
+  .auth-perspective-container {
+    max-width: 92vw;
+  }
+
+  .card-face {
+    padding: var(--space-6) var(--space-5);
+    border-radius: var(--radius-lg);
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .social-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-2);
+  }
+
+  .btn-social {
+    height: 42px;
+  }
+
+  .top-nav-bar {
+    top: var(--space-4);
+    right: var(--space-4);
+  }
+
+  .cursor-ring, .cursor-dot {
+    display: none !important; /* Hide custom cursor on mobile touch devices */
+  }
+
+  .otp-inputs-grid {
+    gap: 6px;
+  }
+
+  .otp-digit-input {
+    width: 42px;
+    height: 50px;
+    font-size: 1.25rem;
+  }
+
+  .toast-container {
+    top: var(--space-4);
+    right: var(--space-4);
+    left: var(--space-4);
+    max-width: calc(100vw - 32px);
+  }
+}
+
+@media (max-height: 750px) {
+  .main-viewport {
+    padding: var(--space-4) var(--space-4);
+  }
+  
+  .card-header {
+    margin-bottom: var(--space-4);
+  }
+  
+  .brand-logo-container {
+    width: 44px;
+    height: 44px;
+    margin-bottom: var(--space-2);
+  }
+
+  .brand-logo-svg {
+    width: 24px;
+    height: 24px;
+  }
+  
+  .card-title {
+    font-size: var(--font-size-xl);
+  }
+
+  .form-input {
+    height: 46px;
+  }
+}

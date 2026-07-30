@@ -1,0 +1,148 @@
+/* 3D Flip Card Container & Glassmorphism Styling */
+
+.main-viewport {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: var(--space-6);
+  position: relative;
+  z-index: var(--z-card);
+}
+
+/* Perspective Wrapper for 3D Effects */
+.auth-perspective-container {
+  perspective: 1200px;
+  width: 100%;
+  max-width: 520px;
+  margin: auto;
+}
+
+/* 3D Card Inner Container */
+.auth-card {
+  width: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform var(--transition-flip);
+  will-change: transform;
+}
+
+/* State when Flipped to Registration */
+.auth-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+/* Common Card Face Properties */
+.card-face {
+  width: 100%;
+  background: var(--card-bg);
+  backdrop-filter: var(--backdrop-blur);
+  -webkit-backdrop-filter: var(--backdrop-blur);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--card-shadow);
+  padding: var(--space-8) var(--space-8);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  position: relative;
+  overflow: hidden;
+  transition: border-color var(--transition-normal), box-shadow var(--transition-normal), background var(--transition-normal);
+}
+
+.card-face:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+/* Front & Back Faces Positioning */
+.card-face-front {
+  z-index: 2;
+  transform: rotateY(0deg);
+}
+
+.card-face-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  transform: rotateY(180deg);
+}
+
+/* Glass Card Dynamic Light Highlight Reflection */
+.card-face::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.03) 40%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.03) 60%,
+    transparent 100%
+  );
+  pointer-events: none;
+  transform: translateZ(1px);
+  transition: opacity var(--transition-normal);
+}
+
+/* 3D Depth Layering Effects for Internal Elements */
+.layer-depth-1 {
+  transform: translateZ(10px);
+}
+
+.layer-depth-2 {
+  transform: translateZ(20px);
+}
+
+.layer-depth-3 {
+  transform: translateZ(35px);
+}
+
+/* Header Section inside Card */
+.card-header {
+  text-align: center;
+  margin-bottom: var(--space-6);
+  position: relative;
+}
+
+.brand-logo-container {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  background: var(--gradient-brand);
+  box-shadow: 0 10px 25px -5px var(--primary-glow);
+  margin-bottom: var(--space-4);
+  position: relative;
+  transition: transform var(--transition-smooth);
+}
+
+.brand-logo-container:hover {
+  transform: translateY(-2px) scale(1.05);
+}
+
+.brand-logo-svg {
+  width: 30px;
+  height: 30px;
+  color: #FFFFFF;
+}
+
+.card-title {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-1);
+}
+
+.card-subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  font-weight: 400;
+}

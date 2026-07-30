@@ -1,0 +1,302 @@
+/* Form Components & Floating Label Micro-Interactions */
+
+.form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+/* Individual Field Container */
+.form-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Input Wrapper for Icon + Input + Action Icons */
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+/* Left Icon in Input */
+.input-icon {
+  position: absolute;
+  left: 14px;
+  width: 20px;
+  height: 20px;
+  color: var(--text-muted);
+  pointer-events: none;
+  transition: color var(--transition-fast), transform var(--transition-fast);
+  z-index: 2;
+}
+
+/* Form Input Field */
+.form-input {
+  width: 100%;
+  height: 52px;
+  padding: 16px 44px 0 44px; /* Space for floating label above */
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  transition: border-color var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-input::placeholder {
+  color: transparent; /* Hidden to allow floating label to work */
+}
+
+/* Hover & Focus States */
+.form-input:hover {
+  border-color: var(--input-border-hover);
+}
+
+.form-input:focus {
+  background: var(--input-bg-focus);
+  border-color: var(--input-border-focus);
+  box-shadow: var(--input-focus-shadow);
+}
+
+/* Icon Focus Micro-interaction */
+.form-input:focus ~ .input-icon,
+.form-input:not(:placeholder-shown) ~ .input-icon {
+  color: var(--primary);
+  transform: scale(1.1);
+}
+
+/* Floating Label Logic */
+.form-label {
+  position: absolute;
+  left: 44px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: 400;
+  pointer-events: none;
+  transition: transform var(--transition-fast), font-size var(--transition-fast), color var(--transition-fast);
+  z-index: 2;
+}
+
+/* Float Label Up on Focus or filled input */
+.form-input:focus ~ .form-label,
+.form-input:not(:placeholder-shown) ~ .form-label {
+  transform: translateY(-22px);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--input-border-focus);
+}
+
+/* Right Side Actions (Password Eye, Validation Check, Country Dropdown Arrow) */
+.input-actions {
+  position: absolute;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 3;
+}
+
+.input-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  transition: color var(--transition-fast), background var(--transition-fast);
+}
+
+.input-action-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.input-action-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Real-Time Validation Indicators */
+.valid-status-icon {
+  width: 18px;
+  height: 18px;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.form-group.is-valid .valid-status-icon {
+  opacity: 1;
+  transform: scale(1);
+  color: var(--status-success);
+}
+
+.form-group.is-invalid .form-input {
+  border-color: var(--status-danger);
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.2);
+  animation: shakeError 0.4s ease-in-out;
+}
+
+.error-message {
+  font-size: 0.75rem;
+  color: var(--status-danger);
+  margin-top: 4px;
+  display: none;
+  align-items: center;
+  gap: 4px;
+  padding-left: 4px;
+}
+
+.form-group.is-invalid .error-message {
+  display: flex;
+}
+
+@keyframes shakeError {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+/* Password Strength Indicator */
+.strength-meter-container {
+  margin-top: 6px;
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.strength-meter-container.active {
+  display: flex;
+}
+
+.strength-bars {
+  display: flex;
+  gap: 4px;
+  height: 4px;
+  width: 100%;
+}
+
+.strength-bar-segment {
+  flex: 1;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+  transition: background-color var(--transition-fast);
+}
+
+.strength-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.strength-score-text {
+  font-weight: 600;
+}
+
+/* Strength Colors */
+.strength-weak .strength-bar-segment:nth-child(1) { background: var(--status-danger); }
+.strength-weak .strength-score-text { color: var(--status-danger); }
+
+.strength-medium .strength-bar-segment:nth-child(1),
+.strength-medium .strength-bar-segment:nth-child(2) { background: var(--status-warning); }
+.strength-medium .strength-score-text { color: var(--status-warning); }
+
+.strength-strong .strength-bar-segment:nth-child(1),
+.strength-strong .strength-bar-segment:nth-child(2),
+.strength-strong .strength-bar-segment:nth-child(3) { background: #3B82F6; }
+.strength-strong .strength-score-text { color: #3B82F6; }
+
+.strength-ultra .strength-bar-segment { background: var(--status-success); }
+.strength-ultra .strength-score-text { color: var(--status-success); }
+
+/* Custom Checkbox Styling */
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-1);
+}
+
+.custom-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  transition: color var(--transition-fast);
+}
+
+.custom-checkbox-label:hover {
+  color: var(--text-primary);
+}
+
+.checkbox-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.checkbox-box {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 1.5px solid var(--input-border-hover);
+  background: var(--input-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.checkbox-box svg {
+  width: 12px;
+  height: 12px;
+  color: #FFFFFF;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all var(--transition-fast);
+}
+
+.checkbox-input:checked ~ .checkbox-box {
+  background: var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 0 10px var(--primary-glow);
+}
+
+.checkbox-input:checked ~ .checkbox-box svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Country Selector Styled Select */
+.select-wrapper select {
+  appearance: none;
+  cursor: pointer;
+}
+
+.select-arrow {
+  position: absolute;
+  right: 14px;
+  pointer-events: none;
+  color: var(--text-muted);
+  width: 16px;
+  height: 16px;
+}
